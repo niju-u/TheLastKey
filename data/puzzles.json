@@ -1,0 +1,29 @@
+{
+  "study-lock": {
+    "type": "combination",
+    "title": "The Study Lock",
+    "image": "assets/img/living-room/lock.webp",
+    "text": "Four brass wheels, numbered nought to nine. The handle will not move until they agree.",
+    "solution": "1015",
+    "solvedFlag": "studyUnlocked",
+    "opens": "study",
+    "openLabel": "Enter the Study",
+    "requires": [
+      { "when": ["flag:clockOpened"], "fail": "The wheels spin loosely and the handle grips nothing. Behind the plate a slack cable rattles in the wall. Whatever drives this lock is elsewhere in the room, and it is shut." },
+      { "when": ["flag:noteFound"], "fail": "The cable is tight now, but you take your hand from the lever. An hour on a hidden dial proves nothing by itself, and one wrong pull might jam this lock for good. Someone here must have left word about that clock." }
+    ],
+    "wrong": [
+      "The handle moves a hair's breadth and stops dead.",
+      "A dull click. Not those figures.",
+      "The wheels hold. Somewhere upstairs, a board creaks."
+    ],
+    "success": {
+      "text": "Four soft clicks. The bolt draws back on its own, slowly, as though someone on the other side were helping it. The Study door opens on the smell of old paper.",
+      "effects": [
+        { "unlockRoom": "study" },
+        { "journal": "study-open" },
+        { "sound": "door" }
+      ]
+    }
+  }
+}

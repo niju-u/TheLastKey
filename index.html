@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Last Key</title>
+  <meta name="description" content="An atmospheric point-and-click escape room. Chapter I: The Living Room.">
+  <meta name="theme-color" content="#0b0908">
+  <link rel="icon" href="assets/img/items/brass-key.webp">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/panels.css">
+</head>
+<body>
+  <main id="app">
+    <section id="menu" class="menu" hidden></section>
+    <section id="game" class="game" hidden aria-label="Game">
+      <div id="stage" class="stage"></div>
+      <header id="topbar" class="topbar"></header>
+      <div id="panel-root"></div>
+      <footer id="dock" class="dock"></footer>
+    </section>
+    <section id="cine" class="cine" hidden></section>
+  </main>
+  <div id="modal-root"></div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <div id="fade" class="fade"></div>
+  <noscript><p class="fatal">The Last Key needs JavaScript to run.</p></noscript>
+  <script>
+    if (location.protocol === 'file:') document.body.insertAdjacentHTML('beforeend',
+      '<div class="fatal"><h1>The Last Key</h1><p>Browsers block game data when a page is opened straight from disk. Please open it through a local web server. See README.md.</p></div>');
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

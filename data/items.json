@@ -1,0 +1,15 @@
+{
+  "brass-key": {
+    "name": "Small Brass Key",
+    "icon": "assets/img/items/brass-key.webp",
+    "image": "assets/img/items/brass-key.webp",
+    "description": "Barely longer than your finger, and far too small for any door. The bow is worn smooth on one side, as if the same thumb had turned it every day for years."
+  },
+  "handwritten-note": {
+    "name": "Handwritten Note",
+    "icon": "assets/img/items/note.webp",
+    "image": "assets/img/items/note.webp",
+    "document": ["When the house fell silent,\ntime stopped.", "The old keeper\nnever fixed the clock."],
+    "description": "A torn sheet, folded small enough to hide between two cushions."
+  }
+}

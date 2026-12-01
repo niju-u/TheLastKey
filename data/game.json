@@ -1,0 +1,12 @@
+{
+  "startRoom": "living-room",
+  "inventorySlots": 6,
+  "hintsPerChapter": 4,
+  "rooms": { "living-room": "data/rooms/living-room.json" },
+  "intro": [
+    "Rain. Before anything else, the rain.",
+    "You came to Vale House to read a dead man's clocks for an auction catalogue. You remember the gate. You remember a lamp in the hall.",
+    "You do not remember sitting down.",
+    "The fire is lit. Every door is locked. And somewhere in the room, a clock is ticking out of time."
+  ]
+}

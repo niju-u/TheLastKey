@@ -1,0 +1,172 @@
+{
+  "id": "living-room",
+  "chapter": "Chapter I",
+  "name": "The Living Room",
+  "size": [1280, 720],
+  "layers": {
+    "base": "assets/img/living-room/room-base.webp",
+    "dim": "assets/img/living-room/room-dim.webp",
+    "flash": "assets/img/living-room/room-flash.webp"
+  },
+  "patches": [
+    { "id": "rug", "when": ["flag:carpetLifted"], "rect": [280, 490, 320, 150] },
+    { "id": "clock", "when": ["flag:clockOpened"], "rect": [270, 315, 160, 115] },
+    { "id": "door", "when": ["flag:studyUnlocked"], "rect": [765, 190, 210, 345] }
+  ],
+  "patchPath": "assets/img/living-room/patch-{id}-{layer}.webp",
+  "effects": {
+    "window": [[20, 520], [66, 205], [130, 198], [138, 470], [60, 500]],
+    "fire": [598, 480],
+    "flames": [[1058, 358], [506, 287], [690, 287]]
+  },
+  "ambience": {
+    "ticking": [
+      { "when": ["flag:studyUnlocked"], "mode": "steady" },
+      { "when": ["flag:clockOpened"], "mode": "none" },
+      { "when": [], "mode": "irregular" }
+    ]
+  },
+  "onFirstEnter": [{ "journal": "awakening" }],
+  "objects": [
+    {
+      "id": "window", "name": "Rainy Windows",
+      "shape": [[12, 10], [186, 60], [186, 480], [150, 490], [60, 455], [12, 520]], "marker": [98, 330],
+      "views": [
+        { "when": ["journal:handprint"], "image": "window", "text": "Rain, black trees, and the fading shape of a hand on the inside of the glass. You would rather not stand with your back to it." },
+        { "when": [], "image": "window", "text": "Rain pours down the panes. Beyond them the garden is all black branches. The frames are nailed shut, and the glass has misted over." }
+      ],
+      "actions": [
+        { "label": "Examine the glass", "icon": "eye", "when": ["!journal:handprint"], "text": "You lean closer. In the mist is the print of a hand, five long fingers spread wide. You reach out to wipe it away, and cannot. It is on your side, and it is warm.", "effects": [{ "journal": "handprint" }, { "evidence": "handprint" }, { "sound": "thunder" }] },
+        { "label": "Try the latch", "icon": "hand", "when": [], "text": "Nailed, top and bottom. The nails were driven in from this side.", "effects": [{ "sound": "rattle" }] }
+      ],
+      "wrongItem": "The frame is nailed shut. This will not help."
+    },
+    {
+      "id": "clock", "name": "Grandfather Clock",
+      "shape": [[290, 205], [320, 172], [378, 172], [404, 205], [398, 300], [400, 550], [292, 553]], "marker": [348, 250],
+      "views": [
+        { "when": ["flag:clockOpened"], "image": "clock-open", "text": "Behind the little door a second dial sits among still gears. Its hands rest at 10:15, and have for a very long time." },
+        { "when": [], "image": "clock", "text": "Taller than you by a head. The dial has no hands, yet something behind it ticks: three beats, a pause, two beats, a pause." }
+      ],
+      "actions": [
+        { "label": "Inspect the dial", "icon": "eye", "when": ["!flag:clockOpened"], "image": "clock", "text": "Both hands were unscrewed and taken. Whoever did it did not want the hour read from here. Below the dial, a small compartment is set into the case.", "effects": [{ "journal": "clock-hands" }, { "sound": "wood" }] },
+        { "label": "Open the compartment", "icon": "hand", "when": ["!flag:clockOpened"], "image": "clock-locked", "text": "Locked. The keyhole is tiny, with a bright ring of brass around it.", "effects": [{ "sound": "rattle" }] },
+        { "label": "Examine the hidden dial", "icon": "eye", "when": ["flag:clockOpened"], "image": "clock-open", "text": "The hour hand is just past X. The minute hand lies on III. A quarter past ten. A steel cable leaves the movement and disappears into the wall, towards the Study.", "effects": [{ "sound": "wood" }] }
+      ],
+      "useItem": {
+        "brass-key": {
+          "when": ["!flag:clockOpened"], "image": "clock-open",
+          "text": "The key turns as if it had been oiled yesterday. The compartment swings open, and the ticking stops. Behind the door is a hidden dial, its hands frozen at 10:15. In the wall, a cable snaps tight.",
+          "effects": [{ "setFlag": "clockOpened" }, { "removeItem": "brass-key" }, { "journal": "clock-open" }, { "sound": "unlock" }]
+        }
+      },
+      "wrongItem": "That has no place in the clock."
+    },
+    {
+      "id": "portrait", "name": "Victorian Portrait",
+      "shape": [[520, 143], [662, 143], [662, 310], [520, 310]], "marker": [590, 225],
+      "views": [{ "when": [], "image": "portrait", "text": "A gentleman in black, painted by candlelight. The face is calm. The eyes have been scratched out." }],
+      "actions": [
+        { "label": "Read the brass plate", "icon": "eye", "when": [], "text": "'Ambrose Vale, Keeper of the Hours.' The dust on the frame has been disturbed. The cuts across the eyes are fresh, with curls of dry paint still clinging to them.", "effects": [{ "journal": "portrait" }, { "evidence": "portrait" }, { "sound": "wood" }] },
+        { "label": "Look behind the frame", "icon": "hand", "when": [], "text": "Only clean wallpaper, in the exact shape of the frame. He has hung here a very long time.", "effects": [{ "sound": "wood" }] }
+      ],
+      "wrongItem": "The Keeper does not want it."
+    },
+    {
+      "id": "fireplace", "name": "Antique Fireplace",
+      "shape": [[460, 333], [722, 333], [722, 538], [445, 538], [470, 520]], "marker": [592, 445],
+      "views": [
+        { "when": ["journal:burnt-letter"], "image": "fireplace", "text": "The embers shift and settle. Nobody has fed this fire since you woke, and it has not burned down at all." },
+        { "when": [], "image": "fireplace", "text": "Black marble, and a bed of live embers. In an abandoned house, somebody laid a fire. On the hearth is a scrap of scorched paper." }
+      ],
+      "actions": [
+        { "label": "Examine the scorched paper", "icon": "hand", "when": ["!journal:burnt-letter"], "text": "You lift it clear of the heat. 'Edmund, forgive me. I have locked the study and stopped every clock but one. It must...' The rest is ash.", "effects": [{ "journal": "burnt-letter" }, { "evidence": "burnt-letter" }, { "sound": "paper" }] },
+        { "label": "Search the mantel", "icon": "eye", "when": [], "text": "Two candles, a horse in dark porcelain, a copper vase with nothing in it. The candles have burned less than an inch.", "effects": [{ "sound": "wood" }] }
+      ],
+      "wrongItem": "You are not going to burn that. Not yet."
+    },
+    {
+      "id": "door", "name": "Study Door",
+      "shape": [[783, 198], [958, 198], [955, 455], [870, 450], [838, 465], [835, 518], [785, 518]], "marker": [820, 372],
+      "views": [
+        { "when": ["flag:studyUnlocked"], "image": "study", "text": "The door stands open. Beyond it, shelves climb into the dark, and one candle burns on a desk." },
+        { "when": [], "image": "door", "text": "Heavy walnut, six panels. Where a keyhole should be there is a brass plate with four numbered wheels." }
+      ],
+      "actions": [
+        { "label": "Enter the Study", "icon": "door", "primary": true, "when": ["flag:studyUnlocked"], "effects": [{ "enterRoom": "study" }] },
+        { "label": "Use the combination lock", "icon": "lock", "primary": true, "when": ["!flag:studyUnlocked"], "effects": [{ "journal": "door-lock" }, { "openPuzzle": "study-lock" }] },
+        { "label": "Listen at the door", "icon": "eye", "when": ["!flag:studyUnlocked"], "text": "You put your ear to the wood. Paper rustles on the other side, a page being turned. Then nothing.", "effects": [{ "sound": "paper" }] }
+      ],
+      "wrongItem": "There is no keyhole here, only the four wheels."
+    },
+    {
+      "id": "table", "name": "Side Table",
+      "shape": [[1026, 418], [1042, 345], [1076, 345], [1092, 418], [1084, 458], [1034, 456]], "marker": [1058, 400],
+      "views": [{ "when": [], "image": "table", "text": "A slender mahogany table with an oil lamp and a single teacup. The tea is cold. It is also fresh." }],
+      "actions": [
+        { "label": "Search the hidden drawer", "icon": "hand", "when": ["!journal:telegram"], "text": "Your fingers find a shallow drawer under the rim. Inside is a telegram form, filled in and never sent: 'DO NOT COME HOME STOP.'", "effects": [{ "journal": "telegram" }, { "evidence": "telegram" }, { "sound": "drawer" }] },
+        { "label": "Inspect the lamp", "icon": "eye", "when": [], "text": "Painted roses on white glass. The reservoir has been filled to the brim, enough to burn all night.", "effects": [{ "sound": "wood" }] }
+      ],
+      "wrongItem": "You see no use for that here."
+    },
+    {
+      "id": "sofa", "name": "Leather Sofa",
+      "shape": [[836, 470], [872, 450], [960, 446], [1100, 458], [1278, 505], [1278, 690], [1215, 700], [850, 605]], "marker": [1010, 560],
+      "views": [
+        { "when": ["flag:noteFound"], "image": "sofa", "text": "The cushions are back in place. The dent where somebody sat has not filled out." },
+        { "when": [], "image": "sofa", "text": "Buttoned leather, cracked with age. One end of the seat is pressed down, as if someone had only just stood up. Something pale shows between the cushions." }
+      ],
+      "actions": [
+        { "label": "Search between the cushions", "icon": "hand", "when": ["!flag:noteFound"], "image": "sofa-note", "text": "Down in the seam, your fingers close on folded paper. A handwritten note.", "collect": "handwritten-note", "collectLabel": "Take the note", "collectText": "'When the house fell silent, time stopped. The old keeper never fixed the clock.'", "effects": [{ "sound": "paper" }], "collectEffects": [{ "setFlag": "noteFound" }, { "journal": "note" }] },
+        { "label": "Touch the dented seat", "icon": "hand", "when": [], "text": "Cold leather. Except for one place, the width of a hand, which is warm.", "effects": [{ "sound": "cloth" }] }
+      ],
+      "wrongItem": "Pressing that into the sofa achieves nothing."
+    },
+    {
+      "id": "carpet", "name": "Old Carpet",
+      "shape": [[405, 548], [825, 548], [940, 718], [240, 718]], "marker": [590, 640],
+      "views": [
+        { "when": ["item:brass-key"], "image": "carpet-folded", "text": "Bare boards under the folded corner, and a pale outline in the dust where the key lay." },
+        { "when": ["flag:keyTaken"], "image": "carpet-folded", "text": "Bare boards under the folded corner. Through the gaps comes a draught, and a smell of oil." },
+        { "when": ["flag:carpetLifted"], "image": "carpet-key", "text": "The corner is folded back. On the boards lies a small brass key." },
+        { "when": [], "image": "carpet", "text": "A fine old carpet, worn grey in places. The corner nearest the clock does not lie quite flat." }
+      ],
+      "actions": [
+        { "label": "Lift the raised corner", "icon": "hand", "when": ["!flag:keyTaken"], "image": "carpet-key", "text": "You fold the heavy corner back. Dust rolls across the boards, and among it something glints: a small brass key.", "effects": [{ "setFlag": "carpetLifted" }, { "sound": "cloth" }], "collect": "brass-key", "collectLabel": "Take the key", "collectText": "Cold and surprisingly heavy. Far too small for a door.", "collectEffects": [{ "setFlag": "keyTaken" }, { "journal": "brass-key" }] },
+        { "label": "Listen to the floor", "icon": "eye", "when": ["flag:keyTaken"], "text": "Far below, slow and patient, something is being wound. You hold your breath. So does it.", "effects": [{ "sound": "creak" }] }
+      ],
+      "wrongItem": "Nothing in the carpet takes that."
+    },
+    {
+      "id": "letter", "name": "Dropped Letter",
+      "shape": [[682, 530], [764, 530], [764, 582], [682, 582]], "marker": [720, 556],
+      "views": [
+        { "when": ["journal:loose-letter"], "image": "carpet", "text": "You have read it once. You do not need to read the last line again." },
+        { "when": [], "image": "carpet", "text": "A sheet of letter paper lies face up, as though it had slipped from someone's hand." }
+      ],
+      "actions": [
+        { "label": "Read the letter", "icon": "eye", "when": [], "text": "'My dear Edmund, the rain has not stopped since they left us here, and at night I hear it winding, below the floor.'", "effects": [{ "journal": "loose-letter" }, { "evidence": "loose-letter" }, { "sound": "paper" }] }
+      ],
+      "wrongItem": "The letter can only be read."
+    }
+  ],
+  "hints": [
+    { "id": "carpet", "when": ["!flag:keyTaken"], "text": "One corner of the old carpet does not lie flat." },
+    { "id": "sofa", "when": ["flag:keyTaken", "!flag:noteFound"], "text": "Someone sat on the sofa not long ago. Search where things slip out of sight." },
+    { "id": "clock", "when": ["flag:keyTaken", "!flag:clockOpened"], "text": "A key this small never opened a door. Select it, then try it on the compartment in the grandfather clock." },
+    { "id": "door", "when": ["flag:clockOpened", "!flag:studyUnlocked"], "text": "The hidden dial stopped at 10:15. The Study lock needs four figures." },
+    { "id": "enter", "when": ["flag:studyUnlocked"], "text": "The Study is open. Nothing is keeping you here.", "free": true }
+  ],
+  "evidence": ["portrait", "burnt-letter", "loose-letter", "telegram", "handprint"],
+  "exits": {
+    "study": {
+      "chapterEnd": true,
+      "image": "assets/img/living-room/study.webp",
+      "title": "Chapter I Complete",
+      "text": [
+        "You step over the threshold. The candle on the desk leans towards you, then straightens.",
+        "Behind you, the grandfather clock strikes once. It is a quarter past ten. It has always been a quarter past ten."
+      ]
+    }
+  }
+}
